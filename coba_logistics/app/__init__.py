@@ -49,6 +49,22 @@ def create_app(config_name='development'):
         # Créer tables
         db.create_all()
         
+                # Création automatique d'un admin par défaut (utile en production)
+        from app.models import User
+
+        admin = User.query.filter_by(username="admin").first()
+        if not admin:
+            admin = User(
+                username="admin",
+                email="admin@coba.ma",
+                role="admin",
+                active=True
+            )
+            admin.set_password("admin123")
+            db.session.add(admin)
+            db.session.commit()
+
+
         # Charger user pour login_manager
         from app.models import User
         @login_manager.user_loader
