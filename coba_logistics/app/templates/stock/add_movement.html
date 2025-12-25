@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter Mouvement Stock - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88; color: #1F3C88; font-weight: bold;">
+                <i class="fas fa-plus"></i> Ajouter un Mouvement de Stock
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="article_id" class="form-label">Article *</label>
+                                <select class="form-select" id="article_id" name="article_id" required>
+                                    <option value="">-- Sélectionner --</option>
+                                    {% for article in articles %}
+                                    <option value="{{ article.id }}">{{ article.pn }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="movement_type" class="form-label">Type *</label>
+                                <select class="form-select" id="movement_type" name="movement_type" required>
+                                    <option value="">-- Sélectionner --</option>
+                                    <option value="IN">Entrée (IN)</option>
+                                    <option value="OUT">Sortie (OUT)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label">Quantité *</label>
+                        <input type="number" class="form-control" id="quantity" name="quantity" min="1" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="reference" class="form-label">Référence (PO, BL, etc.)</label>
+                        <input type="text" class="form-control" id="reference" name="reference" placeholder="ex: PO-2025-001">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="reason" class="form-label">Raison</label>
+                        <input type="text" class="form-control" id="reason" name="reason" placeholder="ex: Réception fournisseur">
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                        <a href="{{ url_for('stock.movements') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

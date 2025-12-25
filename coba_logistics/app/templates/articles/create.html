@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Créer Article - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88; color: #1F3C88; font-weight: bold;">
+                <i class="fas fa-plus"></i> Créer un nouvel Article
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="pn" class="form-label">PN (Part Number) *</label>
+                                <input type="text" class="form-control" id="pn" name="pn" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="moq" class="form-label">MOQ (Minimum Order Quantity)</label>
+                                <input type="number" class="form-control" id="moq" name="moq" value="1" min="1">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="type_box" class="form-label">Type d'emballage</label>
+                                <input type="text" class="form-control" id="type_box" name="type_box">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="conso_jour" class="form-label">Consommation/jour</label>
+                                <input type="number" class="form-control" id="conso_jour" name="conso_jour" step="0.01" value="0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="qpb" class="form-label">QPB (Quantité/Boîte)</label>
+                                <input type="number" class="form-control" id="qpb" name="qpb" min="1">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="qpp" class="form-label">QPP (Quantité/Palette)</label>
+                                <input type="number" class="form-control" id="qpp" name="qpp" min="1">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="seuil_alerte" class="form-label">Seuil d'alerte</label>
+                                <input type="number" class="form-control" id="seuil_alerte" name="seuil_alerte" value="10" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="lead_time" class="form-label">Lead Time (jours)</label>
+                                <input type="number" class="form-control" id="lead_time" name="lead_time" value="0" min="0">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="transit_time" class="form-label">Transit Time (jours)</label>
+                                <input type="number" class="form-control" id="transit_time" name="transit_time" value="0" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                        <a href="{{ url_for('articles.list_articles') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Créer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Articles - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 style="color: #1F3C88;">
+        <i class="fas fa-cube"></i> Articles (PN)
+    </h1>
+    <div>
+        <a href="{{ url_for('articles.create') }}" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus"></i> Créer
+        </a>
+        <a href="{{ url_for('articles.import_articles') }}" class="btn btn-success btn-sm">
+            <i class="fas fa-upload"></i> Importer
+        </a>
+        <a href="{{ url_for('articles.export_articles') }}" class="btn btn-info btn-sm">
+            <i class="fas fa-download"></i> Exporter
+        </a>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-8">
+                <input type="text" name="search" class="form-control" placeholder="Rechercher par PN..." value="{{ search }}">
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-search"></i> Rechercher
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if articles.items %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>PN</th>
+                    <th>MOQ</th>
+                    <th>Type Box</th>
+                    <th>Lead Time</th>
+                    <th>Transit Time</th>
+                    <th>Stock Actuel</th>
+                    <th>Seuil Alerte</th>
+                    <th>Conso/jour</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for article in articles.items %}
+                <tr>
+                    <td><strong>{{ article.pn }}</strong></td>
+                    <td>{{ article.moq }}</td>
+                    <td>{{ article.type_box or '-' }}</td>
+                    <td>{{ article.lead_time }}j</td>
+                    <td>{{ article.transit_time }}j</td>
+                    <td>
+                        {% set current_stock = article.get_current_stock() %}
+                        <strong>{{ current_stock }}</strong>
+                        {% if current_stock < article.seuil_alerte %}
+                        <span class="badge bg-danger">Alerte</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ article.seuil_alerte }}</td>
+                    <td>{{ article.conso_jour }}</td>
+                    <td>
+                        <a href="{{ url_for('articles.edit', article_id=article.id) }}" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <form method="POST" action="{{ url_for('articles.delete', article_id=article.id) }}" style="display: inline;">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Confirmer?')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Pagination -->
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if articles.has_prev %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('articles.list_articles', page=articles.prev_num, search=search) }}">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+        </li>
+        {% endif %}
+        
+        {% for page_num in articles.iter_pages() %}
+            {% if page_num %}
+                {% if page_num == articles.page %}
+                <li class="page-item active">
+                    <span class="page-link">{{ page_num }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('articles.list_articles', page=page_num, search=search) }}">
+                        {{ page_num }}
+                    </a>
+                </li>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+        
+        {% if articles.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('articles.list_articles', page=articles.next_num, search=search) }}">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% else %}
+<div class="no-data">
+    <div><i class="fas fa-inbox"></i></div>
+    <p>Aucune donnée</p>
+    <p class="small">Créez ou importez des articles pour commencer</p>
+</div>
+{% endif %}
+{% endblock %}

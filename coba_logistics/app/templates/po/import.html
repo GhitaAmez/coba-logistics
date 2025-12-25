@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Importer Commandes - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88; color: #1F3C88; font-weight: bold;">
+                <i class="fas fa-upload"></i> Importer Commandes depuis Excel
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Format Excel:</strong> Le fichier doit contenir les colonnes suivantes:
+                    <ul class="mb-0 mt-2">
+                        <li><strong>po_number</strong> (obligatoire) - Numéro unique de commande</li>
+                        <li><strong>supplier_name</strong> (obligatoire) - Nom du fournisseur</li>
+                        <li><strong>article_pn</strong> (obligatoire) - PN de l'article</li>
+                        <li><strong>quantity</strong> (obligatoire) - Quantité commandée</li>
+                        <li><strong>unit_price</strong> (optionnel) - Prix unitaire</li>
+                    </ul>
+                </div>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Sélectionner fichier Excel (.xlsx, .xls, .csv)</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".xlsx,.xls,.csv" required>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                        <a href="{{ url_for('po.list_po') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-upload"></i> Importer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

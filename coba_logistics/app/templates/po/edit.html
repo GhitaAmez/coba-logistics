@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier Commande - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88; color: #1F3C88; font-weight: bold;">
+                <i class="fas fa-edit"></i> Modifier Commande: <strong>{{ po.po_number }}</strong>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Numéro PO</label>
+                        <input type="text" class="form-control" value="{{ po.po_number }}" disabled>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Fournisseur</label>
+                        <input type="text" class="form-control" value="{{ po.supplier.name }}" disabled>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Statut</label>
+                        <select class="form-select" id="status" name="status">
+                            <option value="EN_COURS" {% if po.status == 'EN_COURS' %}selected{% endif %}>En cours</option>
+                            <option value="RECUE" {% if po.status == 'RECUE' %}selected{% endif %}>Reçue</option>
+                            <option value="EN_RETARD" {% if po.status == 'EN_RETARD' %}selected{% endif %}>En retard</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="comment" class="form-label">Commentaire</label>
+                        <textarea class="form-control" id="comment" name="comment" rows="3">{{ po.comment or '' }}</textarea>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                        <a href="{{ url_for('po.view_po', po_id=po.id) }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

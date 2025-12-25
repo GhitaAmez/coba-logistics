@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Stock - Dashboard - COBA Logistics{% endblock %}
+
+{% block content %}
+<h1 class="mb-4" style="color: #1F3C88;">
+    <i class="fas fa-warehouse"></i> Dashboard Stock
+</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-value">{{ total_stock }}</div>
+            <div class="stat-label">Pièces en stock</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-value">{{ articles_count }}</div>
+            <div class="stat-label">Articles</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-value" style="color: #dc3545;">{{ low_stock_items }}</div>
+            <div class="stat-label">Alertes stock</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-history"></i> Derniers Mouvements
+            </div>
+            <div class="card-body">
+                {% if movements %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Article</th>
+                                <th>Type</th>
+                                <th>Quantité</th>
+                                <th>Raison</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for movement in movements %}
+                            <tr>
+                                <td>{{ movement.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                                <td><strong>{{ movement.article.pn }}</strong></td>
+                                <td>
+                                    {% if movement.movement_type == 'IN' %}
+                                    <span class="badge bg-success">ENTRÉE</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">SORTIE</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ movement.quantity }}</td>
+                                <td>{{ movement.reason or '-' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">Aucun mouvement</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-link"></i> Raccourcis
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('stock.movements') }}" class="btn btn-sm btn-outline-primary w-100 mb-2">
+                    <i class="fas fa-list"></i> Tous les mouvements
+                </a>
+                <a href="{{ url_for('stock.add_movement') }}" class="btn btn-sm btn-outline-success w-100 mb-2">
+                    <i class="fas fa-plus"></i> Ajouter mouvement
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

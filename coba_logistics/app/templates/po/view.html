@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Détail Commande - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('po.list_po') }}" class="btn btn-sm btn-secondary">
+        <i class="fas fa-arrow-left"></i> Retour
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88; color: #1F3C88; font-weight: bold;">
+                <i class="fas fa-receipt"></i> Commande: <strong>{{ po.po_number }}</strong>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Fournisseur:</strong> {{ po.supplier.name }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Statut:</strong>
+                        {% if po.status == 'EN_COURS' %}
+                        <span class="badge bg-info">EN COURS</span>
+                        {% elif po.status == 'RECUE' %}
+                        <span class="badge bg-success">REÇUE</span>
+                        {% else %}
+                        <span class="badge bg-danger">EN RETARD</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Date de Commande:</strong> {{ po.order_date.strftime('%d/%m/%Y %H:%M') }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Arrivée Prévue:</strong> 
+                        {% if po.expected_arrival_date %}
+                        {{ po.expected_arrival_date.strftime('%d/%m/%Y') }}
+                        {% else %}
+                        -
+                        {% endif %}
+                    </div>
+                </div>
+                
+                {% if po.comment %}
+                <div class="mb-3">
+                    <strong>Commentaire:</strong>
+                    <p class="text-muted">{{ po.comment }}</p>
+                </div>
+                {% endif %}
+                
+                <hr>
+                
+                <h5 class="mb-3">Lignes de Commande</h5>
+                
+                {% if po.lines %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Article (PN)</th>
+                                <th>Quantité</th>
+                                <th>Prix Unit.</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for line in po.lines %}
+                            <tr>
+                                <td><strong>{{ line.article.pn }}</strong></td>
+                                <td>{{ line.quantity }}</td>
+                                <td>
+                                    {% if line.unit_price %}
+                                    {{ "%.2f"|format(line.unit_price) }}
+                                    {% else %}
+                                    -
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if line.unit_price %}
+                                    {{ "%.2f"|format(line.quantity * line.unit_price) }}
+                                    {% else %}
+                                    -
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">Aucune ligne</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88;">
+                <strong>Actions</strong>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('po.edit', po_id=po.id) }}" class="btn btn-warning w-100 mb-2">
+                    <i class="fas fa-edit"></i> Modifier
+                </a>
+                <form method="POST" action="{{ url_for('po.delete', po_id=po.id) }}">
+                    <button type="submit" class="btn btn-danger w-100" onclick="return confirm('Confirmer?')">
+                        <i class="fas fa-trash"></i> Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88;">
+                <strong>Informations</strong>
+            </div>
+            <div class="card-body">
+                <p class="small mb-1">
+                    <strong>Créé:</strong> {{ po.created_at.strftime('%d/%m/%Y %H:%M') }}
+                </p>
+                <p class="small mb-1">
+                    <strong>Modifié:</strong> {{ po.updated_at.strftime('%d/%m/%Y %H:%M') }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

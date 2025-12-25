@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - COBA Logistics{% endblock %}
+
+{% block content %}
+<h1 class="mb-4" style="color: #1F3C88;">
+    <i class="fas fa-chart-line"></i> Dashboard
+</h1>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value">{{ total_articles }}</div>
+            <div class="stat-label">Articles en base</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value">{{ total_suppliers }}</div>
+            <div class="stat-label">Fournisseurs actifs</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value">{{ po_ongoing }}</div>
+            <div class="stat-label">PO en cours</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: #dc3545;">{{ po_delayed }}</div>
+            <div class="stat-label">PO en retard</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-exclamation-triangle"></i> Alertes Stock
+            </div>
+            <div class="card-body">
+                <p>
+                    <strong>Articles en alerte:</strong> <span style="color: #dc3545; font-size: 1.5rem;">{{ low_stock_count }}</span>
+                </p>
+                <a href="{{ url_for('stock.dashboard') }}" class="btn btn-sm btn-primary">Voir le détail</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-chart-area"></i> Stock Total
+            </div>
+            <div class="card-body">
+                <p>
+                    <strong>Pièces en stock:</strong> <span style="color: #1F3C88; font-size: 1.5rem;">{{ total_stock_value }}</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-history"></i> Derniers Mouvements de Stock
+            </div>
+            <div class="card-body">
+                {% if latest_movements %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Article (PN)</th>
+                                <th>Type</th>
+                                <th>Quantité</th>
+                                <th>Raison</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for movement in latest_movements %}
+                            <tr>
+                                <td>{{ movement.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                                <td><strong>{{ movement.article.pn }}</strong></td>
+                                <td>
+                                    {% if movement.movement_type == 'IN' %}
+                                    <span class="badge bg-success">ENTRÉE</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">SORTIE</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ movement.quantity }}</td>
+                                <td>{{ movement.reason or '-' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">Aucun mouvement enregistré</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

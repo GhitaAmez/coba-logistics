@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Coverage / Projection Stock - COBA Logistics{% endblock %}
+
+{% block content %}
+<h1 class="mb-4" style="color: #1F3C88;">
+    <i class="fas fa-chart-area"></i> Coverage / Projection Stock
+</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: #198754;">{{ alerts.ok }}</div>
+            <div class="stat-label">Articles OK</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: #ffc107;">{{ alerts.alerte }}</div>
+            <div class="stat-label">Alertes</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: #dc3545;">{{ alerts.rupture }}</div>
+            <div class="stat-label">Ruptures</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <a href="{{ url_for('coverage.import_coverage') }}" class="btn btn-sm btn-primary">
+                    <i class="fas fa-upload"></i> Import Excel
+                </a>
+                <a href="{{ url_for('coverage.projections') }}" class="btn btn-sm btn-info mt-2">
+                    <i class="fas fa-eye"></i> Projections
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if message %}
+<div class="alert alert-warning alert-dismissible fade show" role="alert">
+    <i class="fas fa-info-circle"></i> {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+
+{% if coverage_data %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>PN</th>
+                    <th>Stock Actuel</th>
+                    <th>Conso/jour</th>
+                    <th>Jours de Couverture</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in coverage_data %}
+                <tr {% if item.coverage.coverage_status == 'RUPTURE' %}style="background-color: #f8d7da;"{% elif item.coverage.coverage_status == 'ALERTE' %}style="background-color: #fff3cd;"{% endif %}>
+                    <td><strong>{{ item.article.pn }}</strong></td>
+                    <td>{{ item.coverage.stock_level }}</td>
+                    <td>{{ item.coverage.daily_consumption }}</td>
+                    <td>{{ item.coverage.coverage_days }} jours</td>
+                    <td>
+                        {% if item.coverage.coverage_status == 'OK' %}
+                        <span class="badge bg-success">OK</span>
+                        {% elif item.coverage.coverage_status == 'ALERTE' %}
+                        <span class="badge bg-warning">ALERTE</span>
+                        {% else %}
+                        <span class="badge bg-danger">RUPTURE</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="no-data">
+    <div><i class="fas fa-inbox"></i></div>
+    <p>Aucune donnée</p>
+    <p class="small">{{ message or 'Vérifiez que les articles ont une consommation configurée' }}</p>
+</div>
+{% endif %}
+{% endblock %}

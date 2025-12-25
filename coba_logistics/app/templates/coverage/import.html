@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Importer Coverage - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88; color: #1F3C88; font-weight: bold;">
+                <i class="fas fa-upload"></i> Importer Coverage depuis Excel
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Format Excel:</strong> Le fichier doit contenir les colonnes suivantes:
+                    <ul class="mb-0 mt-2">
+                        <li><strong>pn</strong> (obligatoire) - Part Number de l'article</li>
+                        <li><strong>stock_level</strong> (obligatoire) - Niveau de stock actuel</li>
+                        <li><strong>daily_consumption</strong> (obligatoire) - Consommation journalière</li>
+                    </ul>
+                </div>
+                
+                <div class="alert alert-secondary">
+                    <strong>Exemple:</strong>
+                    <table class="table table-sm mt-2">
+                        <tr>
+                            <td><strong>pn</strong></td>
+                            <td><strong>stock_level</strong></td>
+                            <td><strong>daily_consumption</strong></td>
+                        </tr>
+                        <tr>
+                            <td>PN-2025-001</td>
+                            <td>150</td>
+                            <td>5.5</td>
+                        </tr>
+                        <tr>
+                            <td>PN-2025-002</td>
+                            <td>300</td>
+                            <td>10.2</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Sélectionner fichier Excel (.xlsx, .xls, .csv)</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".xlsx,.xls,.csv" required>
+                        <small class="text-muted">Fichier max 16 MB</small>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                        <a href="{{ url_for('coverage.dashboard') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-upload"></i> Importer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

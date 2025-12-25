@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Importer Articles - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88; color: #1F3C88; font-weight: bold;">
+                <i class="fas fa-upload"></i> Importer Articles depuis Excel
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Format Excel:</strong> Le fichier doit contenir une colonne <strong>pn</strong> (obligatoire) et optionnellement: moq, type_box, qpb, qpp, lead_time, transit_time, seuil_alerte, conso_jour
+                </div>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Sélectionner fichier Excel (.xlsx, .xls)</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".xlsx,.xls,.csv" required>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                        <a href="{{ url_for('articles.list_articles') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-upload"></i> Importer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

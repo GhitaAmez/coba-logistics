@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Détail Stock Article - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('stock.movements') }}" class="btn btn-sm btn-secondary">
+        <i class="fas fa-arrow-left"></i> Retour
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88;">
+                <strong>{{ article.pn }}</strong>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <small class="text-muted">Stock Actuel</small>
+                    <div style="font-size: 2rem; font-weight: bold; color: #1F3C88;">{{ current_stock }}</div>
+                </div>
+                
+                <hr>
+                
+                <div class="mb-2">
+                    <strong>Entrées:</strong> {{ in_qty }}
+                </div>
+                <div class="mb-3">
+                    <strong>Sorties:</strong> {{ out_qty }}
+                </div>
+                
+                <hr>
+                
+                <div class="mb-2">
+                    <strong>Consommation/jour:</strong> {{ article.conso_jour }}
+                </div>
+                <div class="mb-3">
+                    <strong>Seuil Alerte:</strong> {{ article.seuil_alerte }}
+                </div>
+                
+                {% if current_stock < article.seuil_alerte %}
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i> Stock faible!
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88;">
+                <i class="fas fa-history"></i> Historique des Mouvements
+            </div>
+            <div class="card-body">
+                {% if movements.items %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Quantité</th>
+                                <th>Référence</th>
+                                <th>Raison</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for movement in movements.items %}
+                            <tr>
+                                <td>{{ movement.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                                <td>
+                                    {% if movement.movement_type == 'IN' %}
+                                    <span class="badge bg-success">ENTRÉE</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">SORTIE</span>
+                                    {% endif %}
+                                </td>
+                                <td><strong>{{ movement.quantity }}</strong></td>
+                                <td>{{ movement.reference or '-' }}</td>
+                                <td>{{ movement.reason or '-' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                {% if movements.pages > 1 %}
+                <nav class="mt-3">
+                    <ul class="pagination pagination-sm justify-content-center">
+                        {% if movements.has_prev %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('stock.article_stock', article_id=article.id, page=movements.prev_num) }}">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                        
+                        {% for page_num in movements.iter_pages() %}
+                            {% if page_num %}
+                                {% if page_num == movements.page %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ page_num }}</span>
+                                </li>
+                                {% else %}
+                                <li class="page-item">
+                                    <a class="page-link" href="{{ url_for('stock.article_stock', article_id=article.id, page=page_num) }}">
+                                        {{ page_num }}
+                                    </a>
+                                </li>
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if movements.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('stock.article_stock', article_id=article.id, page=movements.next_num) }}">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+                {% else %}
+                <p class="text-muted">Aucun mouvement pour cet article</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

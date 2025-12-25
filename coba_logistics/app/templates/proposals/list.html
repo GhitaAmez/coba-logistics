@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Propositions de Commandes - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 style="color: #1F3C88;">
+        <i class="fas fa-lightbulb"></i> Propositions de Commandes
+    </h1>
+    <a href="{{ url_for('proposals.export_proposals') }}" class="btn btn-info">
+        <i class="fas fa-download"></i> Exporter
+    </a>
+</div>
+
+{% if message %}
+<div class="alert alert-warning alert-dismissible fade show" role="alert">
+    <i class="fas fa-info-circle"></i> {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+
+{% if proposals %}
+<div class="alert alert-info">
+    <i class="fas fa-info-circle"></i>
+    <strong>Calcul automatique:</strong> Basé sur MOQ, consommation journalière, stock actuel et objectif de couverture (30 jours)
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>PN</th>
+                    <th>Stock Actuel</th>
+                    <th>Conso/jour</th>
+                    <th>PO en Cours</th>
+                    <th>Quantité à Commander</th>
+                    <th>Couverture (jours)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prop in proposals %}
+                <tr>
+                    <td><strong>{{ prop.article.pn }}</strong></td>
+                    <td>{{ prop.current_stock }}</td>
+                    <td>{{ prop.daily_consumption }}</td>
+                    <td>{{ prop.po_ongoing }}</td>
+                    <td><strong style="color: #1F3C88;">{{ prop.quantity_to_order }}</strong></td>
+                    <td>
+                        {{ "%.1f"|format(prop.coverage_days) }}
+                        {% if prop.coverage_days >= 30 %}
+                        <span class="badge bg-success">OK</span>
+                        {% elif prop.coverage_days >= 7 %}
+                        <span class="badge bg-warning">ALERTE</span>
+                        {% else %}
+                        <span class="badge bg-danger">RUPTURE</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="no-data">
+    <div><i class="fas fa-inbox"></i></div>
+    <p>Aucune proposition</p>
+    <p class="small">{{ message or 'Vérifiez que les articles ont MOQ et consommation configurés' }}</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Projections Stock - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('coverage.dashboard') }}" class="btn btn-sm btn-secondary">
+        <i class="fas fa-arrow-left"></i> Retour
+    </a>
+</div>
+
+<h1 class="mb-4" style="color: #1F3C88;">
+    <i class="fas fa-chart-line"></i> Projections Stock
+</h1>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-6">
+                <label for="days" class="form-label">Projection sur:</label>
+            </div>
+            <div class="col-md-4">
+                <select name="days" class="form-select" onchange="this.form.submit()">
+                    <option value="7" {% if projection_days == 7 %}selected{% endif %}>7 jours</option>
+                    <option value="14" {% if projection_days == 14 %}selected{% endif %}>14 jours</option>
+                    <option value="30" {% if projection_days == 30 %}selected{% endif %}>30 jours</option>
+                    <option value="60" {% if projection_days == 60 %}selected{% endif %}>60 jours</option>
+                    <option value="90" {% if projection_days == 90 %}selected{% endif %}>90 jours</option>
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if message %}
+<div class="alert alert-warning alert-dismissible fade show" role="alert">
+    <i class="fas fa-info-circle"></i> {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+
+{% if projections_data %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>PN</th>
+                    <th>Stock Actuel</th>
+                    <th>Conso/jour</th>
+                    <th>Stock Projeté ({{ projection_days }}j)</th>
+                    <th>Jours avant rupture</th>
+                    <th>Risque</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for proj in projections_data %}
+                <tr {% if proj.will_stockout %}style="background-color: #f8d7da;"{% endif %}>
+                    <td><strong>{{ proj.article.pn }}</strong></td>
+                    <td>{{ proj.current_stock }}</td>
+                    <td>{{ proj.daily_consumption }}</td>
+                    <td>{{ "%.0f"|format(proj.projected_stock) }}</td>
+                    <td>{{ proj.days_to_stockout }} jours</td>
+                    <td>
+                        {% if proj.will_stockout %}
+                        <span class="badge bg-danger">RUPTURE!</span>
+                        {% else %}
+                        <span class="badge bg-success">OK</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="no-data">
+    <div><i class="fas fa-inbox"></i></div>
+    <p>Aucune donnée</p>
+    <p class="small">{{ message }}</p>
+</div>
+{% endif %}
+{% endblock %}

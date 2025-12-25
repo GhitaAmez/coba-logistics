@@ -1,0 +1,159 @@
+/* Styles COBA Logistics */
+
+:root {
+    --coba-bg: #F4F6F8;
+    --coba-white: #FFFFFF;
+    --coba-title: #1F3C88;
+    --coba-accent: #EAF2FB;
+}
+
+body {
+    background-color: var(--coba-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container-fluid {
+    padding: 20px;
+}
+
+/* Cartes */
+.card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background-color: var(--coba-white);
+    border-radius: 8px;
+}
+
+.card-header {
+    background-color: var(--coba-accent);
+    border-bottom: 2px solid var(--coba-title);
+    color: var(--coba-title);
+    font-weight: bold;
+}
+
+/* Tableaux */
+.table {
+    background-color: var(--coba-white);
+}
+
+.table thead {
+    background-color: var(--coba-accent);
+    color: var(--coba-title);
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--coba-title);
+    font-weight: bold;
+}
+
+.table tbody tr:hover {
+    background-color: var(--coba-accent);
+}
+
+/* Boutons */
+.btn-primary {
+    background-color: var(--coba-title);
+    border-color: var(--coba-title);
+}
+
+.btn-primary:hover {
+    background-color: #162852;
+    border-color: #162852;
+}
+
+/* Badges */
+.badge-en-cours {
+    background-color: #0dcaf0;
+}
+
+.badge-recue {
+    background-color: #198754;
+}
+
+.badge-en-retard {
+    background-color: #dc3545;
+}
+
+.badge-ok {
+    background-color: #198754;
+}
+
+.badge-alerte {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-rupture {
+    background-color: #dc3545;
+}
+
+/* Stat cards */
+.stat-card {
+    background: linear-gradient(135deg, var(--coba-accent) 0%, var(--coba-white) 100%);
+    border-left: 4px solid var(--coba-title);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--coba-title);
+}
+
+.stat-card .stat-label {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Formulaires */
+.form-label {
+    color: var(--coba-title);
+    font-weight: 500;
+}
+
+.form-control:focus {
+    border-color: var(--coba-title);
+    box-shadow: 0 0 0 0.2rem rgba(31, 60, 136, 0.25);
+}
+
+/* Pagination */
+.pagination {
+    margin-top: 20px;
+}
+
+.page-link {
+    color: var(--coba-title);
+}
+
+.page-link:hover {
+    background-color: var(--coba-accent);
+    border-color: var(--coba-title);
+}
+
+.page-item.active .page-link {
+    background-color: var(--coba-title);
+    border-color: var(--coba-title);
+}
+
+/* No data message */
+.no-data {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
+
+.no-data i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #ddd;
+}
+
+/* Charts */
+.chart-container {
+    position: relative;
+    height: 400px;
+    margin: 20px 0;
+}

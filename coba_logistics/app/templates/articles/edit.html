@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier Article - COBA Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header" style="background-color: #EAF2FB; border-bottom: 2px solid #1F3C88; color: #1F3C88; font-weight: bold;">
+                <i class="fas fa-edit"></i> Modifier Article: <strong>{{ article.pn }}</strong>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">PN (Part Number)</label>
+                                <input type="text" class="form-control" value="{{ article.pn }}" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="moq" class="form-label">MOQ</label>
+                                <input type="number" class="form-control" id="moq" name="moq" value="{{ article.moq }}" min="1">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="type_box" class="form-label">Type d'emballage</label>
+                                <input type="text" class="form-control" id="type_box" name="type_box" value="{{ article.type_box or '' }}">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="conso_jour" class="form-label">Consommation/jour</label>
+                                <input type="number" class="form-control" id="conso_jour" name="conso_jour" step="0.01" value="{{ article.conso_jour }}">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="qpb" class="form-label">QPB</label>
+                                <input type="number" class="form-control" id="qpb" name="qpb" value="{{ article.qpb or '' }}" min="1">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="qpp" class="form-label">QPP</label>
+                                <input type="number" class="form-control" id="qpp" name="qpp" value="{{ article.qpp or '' }}" min="1">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="seuil_alerte" class="form-label">Seuil d'alerte</label>
+                                <input type="number" class="form-control" id="seuil_alerte" name="seuil_alerte" value="{{ article.seuil_alerte }}" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="lead_time" class="form-label">Lead Time (jours)</label>
+                                <input type="number" class="form-control" id="lead_time" name="lead_time" value="{{ article.lead_time }}" min="0">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="transit_time" class="form-label">Transit Time (jours)</label>
+                                <input type="number" class="form-control" id="transit_time" name="transit_time" value="{{ article.transit_time }}" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                        <a href="{{ url_for('articles.list_articles') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
